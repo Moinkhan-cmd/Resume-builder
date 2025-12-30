@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;">
+    <title>Smart Resume Builder - Professional Resume Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with Theme Toggle and Template Switcher -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="logo">
+                    <span class="logo-icon">📄</span>
+                    <span class="logo-text">Smart Resume Builder</span>
+                </h1>
+                <div class="auto-save-indicator" id="autoSaveIndicator">
+                    <span class="save-icon">💾</span>
+                    <span class="save-text">Saved</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="control-group">
+                    <button id="importBtn" class="btn-icon" aria-label="Import resume" title="Import JSON">
+                        <span>📥</span>
+                    </button>
+                    <button id="exportBtn" class="btn-icon" aria-label="Export resume" title="Export JSON">
+                        <span>📤</span>
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+                <button id="themeToggle" class="btn-icon" aria-label="Toggle theme" title="Toggle theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <select id="templateSelect" class="template-select" aria-label="Select template">
+                    <option value="template1">Classic</option>
+                    <option value="template2">Modern</option>
+                    <option value="template3">Minimalist</option>
+                    <option value="template4">Professional</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Resume Form Section -->
+        <section class="form-section">
+            <div class="form-container">
+                <h2>Resume Details</h2>
+                
+                <!-- Personal Details -->
+                <div class="form-group">
+                    <h3 class="section-title">👤 Personal Details</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" name="jobTitle">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <span class="section-icon">📝</span>
+                        Summary / Objective
+                        <span class="char-count" id="summaryCount">0 / 500</span>
+                    </h3>
+                    <div class="form-field">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" name="summary" rows="4" maxlength="500" placeholder="Write a brief summary of your professional background..."></textarea>
+                        <div class="field-hint">Keep it concise and impactful (max 500 characters)</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <h3 class="section-title">🛠️ Skills</h3>
+                    <div class="form-field">
+                        <label for="skills">Skills (comma-separated)</label>
+                        <input type="text" id="skills" name="skills" placeholder="e.g., JavaScript, React, Node.js, Python">
+                        <div id="skillsPreview" class="skills-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-group">
+                    <h3 class="section-title">💼 Experience</h3>
+                    <div id="experienceContainer">
+                        <!-- Experience entries will be dynamically added here -->
+                    </div>
+                    <button type="button" id="addExperience" class="btn-add">+ Add Experience</button>
+                </div>
+
+                <!-- Education -->
+                <div class="form-group">
+                    <h3 class="section-title">🎓 Education</h3>
+                    <div id="educationContainer">
+                        <!-- Education entries will be dynamically added here -->
+                    </div>
+                    <button type="button" id="addEducation" class="btn-add">+ Add Education</button>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <span class="section-icon">🚀</span>
+                        Projects
+                    </h3>
+                    <div id="projectsContainer">
+                        <!-- Project entries will be dynamically added here -->
+                    </div>
+                    <button type="button" id="addProject" class="btn-add">
+                        <span class="btn-icon-text">+</span> Add Project
+                    </button>
+                </div>
+
+                <!-- Certifications -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <span class="section-icon">🏆</span>
+                        Certifications
+                    </h3>
+                    <div id="certificationsContainer">
+                        <!-- Certification entries will be dynamically added here -->
+                    </div>
+                    <button type="button" id="addCertification" class="btn-add">
+                        <span class="btn-icon-text">+</span> Add Certification
+                    </button>
+                </div>
+
+                <!-- Languages -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <span class="section-icon">🌐</span>
+                        Languages
+                    </h3>
+                    <div id="languagesContainer">
+                        <!-- Language entries will be dynamically added here -->
+                    </div>
+                    <button type="button" id="addLanguage" class="btn-add">
+                        <span class="btn-icon-text">+</span> Add Language
+                    </button>
+                </div>
+
+                <!-- Social Links -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <span class="section-icon">🔗</span>
+                        Social Links
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="linkedin">LinkedIn</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                            <div class="field-hint">Your LinkedIn profile URL</div>
+                        </div>
+                        <div class="form-field">
+                            <label for="github">GitHub</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                            <div class="field-hint">Your GitHub profile URL</div>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="portfolio">Portfolio</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://yourportfolio.com">
+                        <div class="field-hint">Your personal portfolio website</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Preview Section -->
+        <section class="preview-section">
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-title-group">
+                        <h2>Live Preview</h2>
+                        <div class="resume-score" id="resumeScore" title="Resume completeness score">
+                            <span class="score-icon">⭐</span>
+                            <span class="score-value">0%</span>
+                        </div>
+                    </div>
+                    <div class="preview-actions">
+                        <button id="printBtn" class="btn-action" title="Print resume">
+                            <span>🖨️</span> Print
+                        </button>
+                        <button id="downloadPDF" class="btn-download">
+                            <span>📥</span> Download PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="resumePreview" class="resume-preview">
+                    <!-- Resume content will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
